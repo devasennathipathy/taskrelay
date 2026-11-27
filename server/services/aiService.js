@@ -4,7 +4,7 @@ import OpenAI from 'openai';
 // serves them all (DRY). Order = failover order.
 const PROVIDERS = [
   { id: 'groq', baseURL: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', keyEnv: 'GROQ_API_KEY' },
-  { id: 'gemini', baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/', model: 'gemini-2.5-flash', keyEnv: 'GEMINI_API_KEY' },
+  { id: 'gemini', baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/', model: process.env.GEMINI_MODEL || 'gemini-2.5-flash', keyEnv: 'GEMINI_API_KEY' },
   { id: 'nvidia', baseURL: 'https://integrate.api.nvidia.com/v1', model: 'nvidia/llama-3.1-nemotron-70b-instruct', keyEnv: 'NVIDIA_API_KEY' },
 ];
 
